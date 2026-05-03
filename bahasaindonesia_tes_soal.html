@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahasa Indonesia Tes Kerjakan</title>
+    <link rel="stylesheet" href="bahasaindonesia_tes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+Javanese:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+  <header class="header">
+    <div class="top-left">
+      <img src="Menu Hambuger.png" class="button_menu" alt="menu">
+      <span class="online">Online 15</span>
+    </div>
+    <div class="top-right">
+      <img src="icon_notif.png" class="notifikasi" alt="notifikasi">
+      <div class="konten">
+        <span class="nama">Nama Siswa Ebadu</span>
+        <img src="User.png" class="icon_profil" alt="profil">
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar_atas">
+
+        <a href="bahasaindonesia_tes.html" class="back">
+            <img src="icon_back.png" class="icon_back">
+            <h2>Kembali</h2>
+        </a>
+    </div>
+  </nav>
+
+    <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="logo_SMA.png" class="logo_sma">
+    </div>
+    <ul class="button_sidebar">
+      <li class="active">
+        <a href="beranda_siswa.html">
+          <img src="icon_beranda.png" class="icon_beranda">
+          <span>Beranda</span>
+        </a>
+      </li>
+      <li>
+        <a href="kosong.html">
+          <img src="icon_diskusi.png" class="icon_diskusi">
+          <span>Ruang Diskusi</span>
+        </a>
+      </li>
+      <li>
+        <a href="kosong.html">
+          <img src="icon_rekapnilai.png" class="icon_rekapnilai">
+          <span>Rekap Nilai</span>
+        </a>
+      </li>
+      <li>
+        <a href="kosong.html">
+          <img src="icon_rekappresensi.png" class="icon_rekappresensi">
+          <span>Rekap Presensi</span>
+        </a>
+      </li>
+      <li>
+        <a href="kosong.html">
+          <img src="icon_pelanggaran.png" class="icon_pelanggaran">
+          <span>Point Pelanggaran</span>
+        </a>
+      </li>
+      <li>
+        <a href="kosong.html">
+          <img src="icon_pesan.png" class="icon_pesan">
+          <span>Pesan</span>
+        </a>
+      </li>
+    </ul>
+    <ul class="button_logout">
+        <li class="logout"><a href="index.html"><img src="icon_logout.png" class="icon_logout"><span>Keluar</span></a></li>
+    </ul>
+  </aside>
+
+   <!-- CONTENT -->
+  <main class="content">
+     <div class="container_soal">
+
+        
+
+    <!-- TOP BAR -->
+        <div class="top_soal">
+        <span class="timer">00:52:24</span>
+
+        <div class="kanan_top">
+            <span class="progress">0/5 Soal Dijawab</span>
+            <button class="btn_nomor">No. Soal</button>
+        </div>
+        </div>
+
+        <!--POP UP NOMOR-->
+    <div class="popup_nomor" id="popupNomor">
+
+    <div class="grid_nomor">
+        <div class="box_nomor aktif">1</div>
+        <div class="box_nomor">2</div>
+        <div class="box_nomor">3</div>
+        <div class="box_nomor">4</div>
+        <div class="box_nomor">5</div>
+    </div>
+
+    <div class="aksi_popup">
+        <button class="btn_akhir">Akhiri Tes</button>
+    </div>
+
+</div>
+
+         <div class="divider"></div>
+
+    <!-- SOAL -->
+    <div class="isi_soal">
+
+      <p class="nomor">Soal no 1 dari 5</p>
+
+      <p class="instruksi">Bacalah paragraf berikut dengan cermat!</p>
+
+      <p class="paragraf">
+        Setiap pagi, Rina selalu menyempatkan diri untuk membaca buku selama 15 menit sebelum berangkat ke sekolah. 
+        Kebiasaan ini membuatnya semakin luas pengetahuannya dan mampu mengikuti pelajaran dengan baik di kelas. 
+        Selain itu, ia juga menjadi lebih percaya diri saat berdiskusi dengan teman-temannya.
+      </p>
+
+      <p class="pertanyaan">
+        Berdasarkan paragraf tersebut, manfaat utama dari kebiasaan yang dilakukan Rina adalah...
+      </p>
+
+      <!-- PILIHAN -->
+    <div class="opsi" onclick="pilihJawaban(this)">A. ...</div>
+    <div class="opsi" onclick="pilihJawaban(this)">B. ...</div>
+    <div class="opsi" onclick="pilihJawaban(this)">C. ...</div>
+    <div class="opsi" onclick="pilihJawaban(this)">D. ...</div>
+    <div class="opsi" onclick="pilihJawaban(this)">E. ...</div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer_soal">
+      <button class="btn_prev">Soal Sebelumnya</button>
+      <button class="btn_next">Soal Selanjutnya</button>
+    </div>
+
+    
+
+  </div>
+  </main>
+
+<footer>
+    Copyright @ 2026 SMAN 2 BANGUNTAPAN. All Rights Reserved
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // ===== POPUP NOMOR =====
+  const btnNomor = document.querySelector(".btn_nomor");
+  const popup = document.getElementById("popupNomor");
+  const btnPrev = document.getElementById(".btn_prev");
+
+  btnNomor.addEventListener("click", () => {
+    popup.style.display =
+      popup.style.display === "block" ? "none" : "block";
+  });
+
+
+  // DATA SOAL
+  const soal = [
+    {
+      nomor: "Soal no 1 dari 5",
+      teks: "Bacalah paragraf berikut dengan cermat!",
+      paragraf: "Setiap pagi, Rina selalu membaca buku sebelum sekolah...",
+      tanya: "Manfaat utama kebiasaan tersebut adalah...",
+      opsi: [
+        "A. Lebih banyak bermain",
+        "B. Lebih cepat berangkat",
+        "C. Memperluas pengetahuan dan percaya diri",
+        "D. Mengurangi istirahat",
+        "E. Sering ke perpustakaan"
+      ]
+    },
+    {
+      nomor: "Soal no 2 dari 5",
+      teks: "Perhatikan teks berikut!",
+      paragraf: "Lingkungan bersih membuat hidup sehat...",
+      tanya: "Apa ide pokok paragraf?",
+      opsi: [
+        "A. Lingkungan sehat",
+        "B. Hidup mewah",
+        "C. Polusi udara",
+        "D. Sampah plastik",
+        "E. Kebersihan rumah"
+      ]
+    },
+    {
+      nomor: "Soal no 3 dari 5",
+      teks: "Bacalah dengan teliti!",
+      paragraf: "Teknologi membantu manusia bekerja lebih cepat...",
+      tanya: "Manfaat utama teknologi adalah...",
+      opsi: [
+        "A. Mempercepat pekerjaan",
+        "B. Membuat malas",
+        "C. Mengurangi komunikasi",
+        "D. Menambah biaya",
+        "E. Membatasi informasi"
+      ]
+    },
+    {
+      nomor: "Soal no 4 dari 5",
+      teks: "Perhatikan paragraf berikut!",
+      paragraf: "Olahraga rutin menjaga kesehatan tubuh...",
+      tanya: "Kesimpulan paragraf adalah...",
+      opsi: [
+        "A. Olahraga penting",
+        "B. Tidur cukup",
+        "C. Makan banyak",
+        "D. Minum obat",
+        "E. Tidak bergerak"
+      ]
+    },
+    {
+      nomor: "Soal no 5 dari 5",
+      teks: "Bacalah teks!",
+      paragraf: "Membaca buku membuka wawasan...",
+      tanya: "Pesan utama teks adalah...",
+      opsi: [
+        "A. Rajin membaca",
+        "B. Bermain game",
+        "C. Menonton TV",
+        "D. Tidur",
+        "E. Jalan-jalan"
+      ]
+    }
+  ];
+
+  let index = 0;
+
+  const nomor = document.querySelector(".nomor");
+  const instruksi = document.querySelector(".instruksi");
+  const paragraf = document.querySelector(".paragraf");
+  const pertanyaan = document.querySelector(".pertanyaan");
+  const opsiEl = document.querySelectorAll(".opsi");
+
+  function tampilSoal() {
+    const s = soal[index];
+
+    nomor.innerText = s.nomor;
+    instruksi.innerText = s.teks;
+    paragraf.innerText = s.paragraf;
+    pertanyaan.innerText = s.tanya;
+
+    opsiEl.forEach((el, i) => {
+      el.innerText = s.opsi[i];
+      el.classList.remove("aktif");
+    });
+
+    updateTombol();
+  }
+
+  function updateTombol() {
+    const prev = document.querySelector(".btn_prev");
+    const next = document.querySelector(".btn_next");
+
+    if (index === 0) {
+      prev.disabled = true;
+      prev.classList.add("disabled");
+    } else {
+      prev.disabled = false;
+      prev.classList.remove("disabled");
+    }
+
+    // prev.disabled = index === 0;
+    // next.innerText = index === 4 ? "Selesai" : "Soal Selanjutnya";
+  }
+
+  window.pilihJawaban = function (el) {
+    opsiEl.forEach(o => o.classList.remove("aktif"));
+    el.classList.add("aktif");
+  };
+
+  document.querySelector(".btn_next").addEventListener("click", () => {
+    if (index < 4) {
+      index++;
+      tampilSoal();
+    } else {
+      alert("Tes selesai!");
+    }
+  });
+
+  document.querySelector(".btn_prev").addEventListener("click", () => {
+    if (index > 0) {
+      index--;
+      tampilSoal();
+    }
+  });
+
+  tampilSoal();
+});
+</script>
+
+</body>
+</html>
