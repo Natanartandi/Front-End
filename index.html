@@ -11,59 +11,99 @@
 <script>
   function redirectLogin(e) {
     e.preventDefault();
-    const email = document.getElementById("email").value.trim().toLowerCase();
-      if (email === "guru@gmail.com") {
-        window.location.href = "beranda_guru.html";
-      } 
-      else if (email === "siswa@gmail.com") {
-        window.location.href = "beranda_siswa.html";
-      } 
-      else {
-        alert("Email tidak dikenali!");
-      }
-      }
+
+    const email = document.getElementById("email").value
+      .trim()
+      .toLowerCase();
+
+    if (email === "guru@gmail.com") {
+      window.location.href = "beranda_guru.html";
+    } 
+    else if (email === "siswa@gmail.com") {
+      window.location.href = "beranda_siswa.html";
+    } 
+    else {
+      alert("Email tidak dikenali!");
+    }
+  }
 </script>
 
 <body>
-  <header class="header">
-    <img src="logo_sma.png" class="logo">
-  </header>
+
+  <!-- CONTAINER -->
   <div class="container">
-    
-    <form onsubmit="redirectLogin(event)">
-      
-      <div class="login-input">
-        <label>Alamat Email</label>
-        <input type="email" id="email" placeholder="Masukan Email" required>
+
+    <!-- CARD LOGIN -->
+    <div class="card_login">
+
+      <!-- LOGO -->
+      <div class="logo_area">
+        <img src="ebadu.png" class="logo_login">
       </div>
 
-      <div class="login-input">
-        <label>Kata Sandi</label>
-          <div class="password-wrapper">
-            <input type="password" placeholder="Masukan Kata Sandi">
+      <!-- FORM -->
+      <form onsubmit="redirectLogin(event)">
+
+        <!-- EMAIL -->
+        <div class="login_input">
+          <label>Alamat e-mail</label>
+
+          <input 
+            type="email" 
+            id="email"
+            placeholder="Enter Email"
+            required
+          >
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="login_input">
+
+          <label>Kata Sandi</label>
+
+          <div class="password_wrapper">
+
+            <input 
+              type="password"
+              placeholder="Enter Kata Sandi"
+            >
+
             <span class="eye">
-            <img src="icon_eye.png" alt="show password">
+              <img src="icon_eye.png">
             </span>
+
           </div>
-      </div>
+        </div>
 
-      <div class="forgot">
-        <label class="remember">
-          <input type="checkbox"> Ingat Saya
-        </label>
-        <a href="#">Lupa Kata Sandi Anda ?</a>
-      </div>
+        <!-- REMEMBER -->
+        <div class="forgot">
 
-      <div class="input-button">
-        <button type="submit" class="button">Masuk</button>
-      </div>
+          <label class="remember">
+            <input type="checkbox">
+            <span>Ingat Saya</span>
+          </label>
+
+          <a href="#">
+            Lupa Kata Sandi Anda ?
+          </a>
+
+        </div>
+
+        <!-- BUTTON -->
+        <button type="submit" class="button">
+          Masuk
+        </button>
 
       </form>
 
+    </div>
+
   </div>
 
+  <!-- FOOTER -->
   <footer>
-    Copyright @ 2026 SMAN 2 BANGUNTAPAN. All Rights Reserved <br>
+    Copyright @ 2026 SMAN 2 BANGUNTAPAN. All Rights Reserved
+    <br>
     Powered by Mediadidik.com
   </footer>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bahasa Indonesia Tugas Kirim</title>
+    <title>Bahasa Indonesia Tugas Diserahkan B</title>
     <link rel="stylesheet" href="bahasaindonesia_tugas.css">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+Javanese:wght@400..700&display=swap" rel="stylesheet">
 </head>
@@ -92,12 +92,12 @@
           </div>
       </div>
       <h1 class="judul">
-        Menulis Cerpen Bertema Kehidupan Remaja dengan Memperhatikan Unsur Intrinsik
+        Menyusun Teks Eksposisi dengan Topik Pendidikan dan Argumentasi yang Logis
       </h1>
 
       <div class="deadline">
         <span class="medium">Batas Waktu : </span>
-        <span class="abu">Kamis, 19 Feb 2026 | 14.45 WIB</span>
+        <span class="abu">Kamis, 30 Mar 2026 | 14.45 WIB</span>
       </div>
 
       <div class="divider"></div>
@@ -110,56 +110,40 @@
         Fusce volutpat orci id ultrices ultricies. Aliquam mollis odio sed nisl lobortis, sed cursus magna laoreet. Fusce porta ligula sapien, ac tempor purus pharetra laoreet. Morbi quis mattis erat, vitae eleifend nibh. Donec vitae sodales libero, et rutrum nulla. Aenean vitae nulla ullamcorper, imperdiet risus sit amet, tincidunt ex. Integer consectetur dictum ante in lobortis. Aenean id aliquam nulla. Vestibulum id risus eget augue varius aliquam ac in est. Interdum et malesuada fames ac ante ipsum primis in faucibus. Phasellus vulputate nunc a erat egestas, eu rutrum elit pellentesque. Etiam posuere purus eu dolor imperdiet, condimentum lacinia eros commodo. Ut vel tincidunt tortor.
       </p>
 
-      <h3 class="info">Kerjakan Tugas</h3>
+      <h3 class="info">Jawaban Anda</h3>
 
-      <div class="info_box blue">
-        <b>Cara Mengumpulkan</b><br>
-        Tuliskan jawaban Anda pada kertas, kemudian foto tulisan tangan anda tersebut dan unggah pada form dibawah. Jika file foto lebih dari satu, silakan klik pilih berkas lagi lalu klik kirim !
-      </div>
-
-      <!-- UPLOAD -->
-      <div class="upload">
-        <span>Foto Tulisan Jawaban Anda</span>
-
-        <label class="btn biru upload_btn">
-          Pilih Berkas
-         <input type="file" id="fileInputUlang">
-        </label>
-      </div>
-
-      <!-- HASIL -->
-<div class="preview_box" id="previewBox">
-
+      <!-- PREVIEW JAWABAN (STATIS) -->
+<div class="preview_box" style="display:block;">
+  
   <div class="preview_header">
-    <span id="tanggalUpload"></span>
-    <span class="hapus" id="hapusBtn">
-      Hapus <img src="sampah.png">
-    </span>
+    <span>Rabu, 29 Mar 2026 | 14.45 WIB</span>
+    
+    <div class="hapus disabled">
+      <span>Hapus</span>
+      <img src="sampah_disabled.png" alt="hapus">
+    </div>
   </div>
 
   <div class="preview_wrapper">
-    <img id="previewImage">
+    <img src="tugas_dummy.jpg" alt="jawaban">
   </div>
 
 </div>
+<div class="info_box green">
+        Jawaban sudah terkirim !
+    </div>
 
-<!-- STATUS -->
-<div class="status_kirim">
-  <p class="status_text">Anda Sudah Mengirimkan Jawaban</p>
-  <div class="status_box">
-    Jawaban sudah terkirim !
-  </div>
-</div>
+ <!-- UPLOAD -->
+      <div class="upload">
+        <span>Foto Tulisan Jawaban Anda</span>
 
-<!-- UPLOAD ULANG -->
-<div class="upload">
-  <span>Foto Tulisan Jawaban Anda</span>
+        <label class="btn abu upload_btn">
+          Pilih Berkas
+        </label>
+      </div>
 
-  <label class="btn abu upload_btn">
-    Pilih Berkas
-    <input type="file" id="fileInput" accept="image/*" hidden>
-  </label>
-</div>
+      
+
     </div>
   </main>
 
@@ -167,32 +151,7 @@
     Copyright @ 2026 SMAN 2 BANGUNTAPAN. All Rights Reserved
 </footer>
 
-<script>
-const previewImage = document.getElementById("previewImage");
-const tanggalUpload = document.getElementById("tanggalUpload");
-const hapusBtn = document.getElementById("hapusBtn");
 
-// ambil data dari halaman pertama
-const savedImage = localStorage.getItem("gambarJawaban");
-const savedDate = localStorage.getItem("tanggalJawaban");
-
-// tampilkan data
-if (savedImage && savedImage !== "") {
-  previewImage.src = savedImage;
-  tanggalUpload.textContent = savedDate;
-} else {
-  previewImage.style.display = "none";
-}
-
-// tombol hapus
-hapusBtn.addEventListener("click", function () {
-  localStorage.removeItem("gambarJawaban");
-  localStorage.removeItem("tanggalJawaban");
-
-  // balik ke halaman upload
-  window.location.href = "bahasaindonesia_tugas_kerjakan.html";
-});
-</script>
 
 </body>
 </html>

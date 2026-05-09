@@ -6,196 +6,323 @@
 }
 
 /* BODY */
-body {
-  background: linear-gradient(#2C7BE5 32%, #0F2A4F 100%);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+body{
+  min-height:100vh;
+
+  background:
+  radial-gradient(circle at top left,
+  #3E8EFF 0%,
+  #2F73E0 30%,
+  #1C4E92 70%,
+  #12396E 100%);
+
+  display:flex;
+  flex-direction:column;
 }
 
-/* HEADER */
-.header {
-  padding: 25px 40px;
+/* CONTAINER */
+.container{
+  flex:1;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px 20px;
 }
 
-.logo {
-  width: 246px;
-  margin-left: 78px;
-  margin-top: -4px;
+/* CARD */
+.card_login{
+  width:100%;
+  max-width:470px;
+
+  background:#173F79;
+
+  border-radius:18px;
+
+  padding:
+  28px
+  28px
+  24px;
+
+  box-shadow:
+   0 15px 30px rgba(0,0,0,0.15);
 }
 
-.container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* LOGO */
+.logo_area{
+  display:flex;
+  justify-content:center;
+
+  margin-bottom:32px;
 }
 
-form {
-  width: 100%;
-  max-width: 440px;
+.logo_login{
+  width:200px;
 }
 
-.login-input {
-  margin-bottom: 39px; 
-  display: flex; 
-  flex-direction: column; 
-  height: 78px;
+/* FORM */
+form{
+  width:100%;
 }
 
-.login-input label {
- color: #ffffff; 
- font-size: 12px; 
- margin-bottom: 19px;
+/* INPUT */
+.login_input{
+  display:flex;
+  flex-direction:column;
+
+  margin-bottom:22px;
 }
 
-.login-input input {
-  height: 64px; 
-  border-radius: 8px; 
-  border: none; 
-  padding: 0 15px; 
-  background-color: #ffffff; 
-  font-size: 12 px; 
-  outline: none;
+.login_input label{
+  color:#ffffff;
+
+  font-size:12px;
+  font-weight:600;
+
+  margin-bottom:12px;
 }
 
-.login-input input::placeholder { 
-  color: #999999; 
-  font-size: 8px; 
-  font-weight: 200; }
+.login_input input{
+  width:100%;
+  height:46px;
+
+  border:none;
+  outline:none;
+
+  border-radius:4px;
+
+  padding:0 18px;
+
+  background:#58739E;
+
+  color:#ffffff;
+
+  font-size:13px;
+}
+
+.login_input input::placeholder{
+  color:#D6DCE7;
+  font-size:12px;
+}
 
 /* PASSWORD */
-.password-wrapper {
-  display: flex;
-  background: #ffff;
-  align-items: center;
-  border-radius: 8px;
-  overflow: hidden; 
+.password_wrapper{
+  width:100%;
+  height:46px;
+
+  display:flex;
+  align-items:center;
+
+  overflow:hidden;
+
+  border-radius:4px;
+
+  background:#58739E;
 }
 
-.password-wrapper input {
-  flex: 1;
+.password_wrapper input{
+  border-radius:0;
 }
 
-.eye {
-  width: 60px; height: 64px; background-color: #999999; 
-  display: flex; 
-  justify-content: center; 
-  align-items: center; 
-  cursor: pointer;
+.eye{
+  width:60px;
+  height:56px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  cursor:pointer;
 }
 
-.eye img {
-  width: 18px;
+.eye img{
+  width:18px;
 }
 
-/* REMEMBER */
-.forgot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+/* FORGOT */
+.forgot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-top:5px;
+  margin-bottom:50px;
 }
 
-.remember {
-  color: #ffff;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.remember{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  color:#ffffff;
+  font-size:12px;
 }
 
-.remember input {
-  width: 25px;
-  height: 25px;
+.remember input{
+  width:22px;
+  height:22px;
+
+  accent-color:#ffffff;
 }
 
-.forgot a {
-  color: #ffff;
-  font-size: 12px;
-  text-decoration: none;
+.forgot a{
+  color:#ffffff;
+
+  text-decoration:none;
+
+  font-size:12px;
 }
 
 /* BUTTON */
-.button {
-  width: 100%; 
-  height: 48px; 
-  border-radius: 8px; 
-  border: none; 
-  background-color: #e5e7eb; 
-  color: #2563eb; 
-  font-size: 12px; 
-  font-family: 'Be Vietnam Pro', sans-serif; 
-  font-weight: bold; 
-  cursor: pointer; 
-  transition: 0.1s ease;
+.button{
+  width:100%;
+  height:50px;
+
+  border:none;
+  border-radius:4px;
+
+  background:#F3F3F3;
+
+  color:#2F73E0;
+
+  font-size:16px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.2s;
 }
 
-.button:hover {
-  background: #0F2A4F;
-  color: #ffff;
+.button:hover{
+  background:#0F2A4F;
+  color:#ffffff;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #ffff;
-  font-size: 12px;
+/* FOOTER */
+footer{
+  text-align:center;
+
+  color:#ffffff;
+
+  font-size:12px;
+  line-height:1.8;
+
+  padding:25px;
 }
 
-/* RESPONSIVE MOBILE */
-@media (max-width: 768px) {
+/* MOBILE */
+@media (max-width:768px){
 
-  .header {
-    padding: 25px 20px;
+  body{
+    padding:20px 0;
   }
 
-  .logo {
-    margin-left: 35px;
-    width: 160px;
-    margin-top: -3px;
+  .container{
+    flex:1;
+
+    padding:20px;
+
+    align-items:center;
+    justify-content:center;
   }
 
-  .container {
-    align-items: flex-start;
-    padding: 40px 20px;
-  flex-direction: column;
+  /* CARD */
+  .card_login{
+    width:100%;
+    max-width:380px;
+
+    padding:26px 22px;
+
+    border-radius:18px;
   }
 
-  form {
-    max-width: 100%;
-     display: flex;
-  flex-direction: column; /* WAJIB */
+  /* LOGO */
+  .logo_area{
+    margin-bottom:28px;
   }
 
-  .login-input input {
-    height: 50px;
-    font-size: 8px;
+  .logo_login{
+    width:150px;
   }
 
-  .password-wrapper input {
-    height: 50px;
-    
+  /* INPUT */
+  .login_input{
+    margin-bottom:20px;
   }
 
-  .login-input input::placeholder { 
-    font-size: 8px;
-  };
-  .eye {
-    height: 50px;
-    width: 50px;
+  .login_input label{
+    font-size:12px;
+    margin-bottom:10px;
   }
 
-  .remember input {
-    width: 16px;
-    height: 16px;
+  .login_input input{
+    height:46px;
+
+    font-size:12px;
+
+    padding:0 14px;
   }
 
-  .button {
-    height: 48px;
+  .login_input input::placeholder{
+    font-size:11px;
   }
 
-  footer {
-    font-size: 8px;
+  /* PASSWORD */
+  .password_wrapper{
+    height:46px;
+  }
+
+  .eye{
+    width:46px;
+    height:46px;
+  }
+
+  .eye img{
+    width:15px;
+  }
+
+  /* FORGOT */
+  .forgot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:5px;
+    margin-bottom:30px;
+  }
+
+  .remember{
+    font-size:12px;
+    gap:10px;
+  }
+
+  .remember input{
+    width:17px;
+    height:17px;
+  }
+
+  .forgot a{
+    font-size:12px;
+  }
+
+  /* BUTTON */
+  .button{
+    height:46px;
+
+    font-size:14px;
+
+    border-radius:8px;
+  }
+
+  /* FOOTER */
+  footer{
+    font-size:9px;
+    line-height:1.6;
+
+    padding:16px 10px 10px;
+    margin-bottom: 20px;
   }
 }

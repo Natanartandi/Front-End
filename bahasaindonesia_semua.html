@@ -100,9 +100,21 @@
           <a href="bahasaindonesia_materi.html" class="menu">Materi</a>
           <a href="bahasaindonesia_tes.html" class="menu">Tes</a>
     </div>
+    <div class="header_top">
+      <h1 class="judul_halaman">Bahasa Indonesia Semua</h1>
 
-    <div class="kategori">
-        <span>Semua Bahasa Indonesia</span>
+      <div class="dropdown">
+        <div class="dropdown-btn">
+          <span class="selected">Semua Status Pengerjaan</span>
+          <img src="panah_hitam.png" class="arrow">
+        </div>
+        <div class="dropdown-menu">
+          <div class="text">Belum Dikerjakan</div>
+          <div class="text">Diserahkan</div>
+          <div class="text">Lihat Nilai</div>
+          <div class="text">Terlambat</div>
+        </div>
+      </div>
     </div>
 
     <div class="grid_card"> <!--Tes-->
@@ -111,7 +123,7 @@
           <span class="label">Tes</span>
         </div>
         <div class="card_header">
-          <span class="judul">Menulis Cerpen Bertema Kehidupan Remaja dengan Memperhatikan Unsur Intrinsik</span>
+          <span class="judul">Mengeja Cerpen Bertema Kehidupan Remaja dengan Memperhatikan Unsur Intrinsik</span>
           <div class="icon_tes">
             <img src="icon_tes.png">
           </div>
@@ -238,21 +250,79 @@
   </script>
 
   <script> //search bar Javascript
-    const searchInput = document.getElementById("searchInput");
-    const cards = document.querySelectorAll(".card_wrapper");
+    const searchInput = document.getElementById("searchInput"); //Search Bar
+    const cards = document.querySelectorAll(".card");
 
-    searchInput.addEventListener("keyup", function() {
-    const keyword = searchInput.value.toLowerCase();
+    searchInput.addEventListener("keyup", function () {
+    const keyword = this.value.toLowerCase();
 
-    cards.forEach(function(card) {
-    const title = card.querySelector(".judul").textContent.toLowerCase();
+      cards.forEach(function (card) {
+        const titleEl = card.querySelector(".judul");
+        if (!titleEl) return;
+
+        const title = titleEl.textContent.toLowerCase();
 
         if (title.includes(keyword)) {
-            card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+
+    const searchBtn = document.querySelector(".search_button");
+    searchBtn.addEventListener("click", function () {
+      searchInput.dispatchEvent(new Event("keyup"));
+  });
+
+
+    const dropdowns = document.querySelectorAll(".dropdown"); //Animasi Drop Down
+
+    dropdowns.forEach(dropdown => {
+    const btn = dropdown.querySelector(".dropdown-btn");
+    const items = dropdown.querySelectorAll(".text");
+    const selected = dropdown.querySelector(".selected");
+
+    // klik buka dropdown
+    btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        // tutup semua dulu
+        dropdowns.forEach(d => d.classList.remove("active"));
+
+        // buka yang diklik
+        dropdown.classList.toggle("active");
+    });
+
+    // pilih item
+    items.forEach(item => {
+        item.addEventListener("click", () => {
+        selected.textContent = item.textContent;
+        dropdown.classList.remove("active");
         });
+    });
+    });
+
+    // klik luar = tutup semua
+    document.addEventListener("click", () => {
+    dropdowns.forEach(d => d.classList.remove("active"));
+    });
+
+    const dropdownAksi = document.querySelectorAll(".dropdown_aksi"); //Animasi Drop Down Aksi
+
+    dropdownAksi.forEach(drop => {
+    const btn = drop.querySelector(".dropdown_aksi_btn");
+
+    btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        dropdownAksi.forEach(d => d.classList.remove("active"));
+        drop.classList.toggle("active");
+    });
+    });
+
+    document.addEventListener("click", () => {
+    dropdownAksi.forEach(d => d.classList.remove("active"));
     });
 </script>
 
